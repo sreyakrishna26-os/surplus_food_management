@@ -7,18 +7,14 @@
 
     <title>SurplusFood - Admin</title>
 
-    <link rel="shortcut icon" type="image/png"
-        href="{{ asset('admin/assets/images/logos/favicon.png') }}" />
+    <link rel="shortcut icon" type="image/png" href="{{ asset('admin/assets/images/logos/favicon.png') }}" />
 
-    <link rel="stylesheet"
-        href="{{ asset('admin/assets/css/styles.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('admin/assets/css/styles.min.css') }}" />
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-
         /* =====================================================
            SURPLUSFOOD GREEN + WHITE ADMIN THEME
         ===================================================== */
@@ -93,17 +89,17 @@
 
         /* ACTIVE MENU */
 
-        .sidebar-nav ul .sidebar-item.selected > .sidebar-link,
-        .sidebar-nav ul .sidebar-item > .sidebar-link.active {
+        .sidebar-nav ul .sidebar-item.selected>.sidebar-link,
+        .sidebar-nav ul .sidebar-item>.sidebar-link.active {
             background: var(--sf-green) !important;
             color: var(--sf-white) !important;
             box-shadow: 0 5px 12px rgba(25, 135, 84, 0.20);
         }
 
-        .sidebar-nav ul .sidebar-item.selected > .sidebar-link i,
-        .sidebar-nav ul .sidebar-item.selected > .sidebar-link .ti,
-        .sidebar-nav ul .sidebar-item > .sidebar-link.active i,
-        .sidebar-nav ul .sidebar-item > .sidebar-link.active .ti {
+        .sidebar-nav ul .sidebar-item.selected>.sidebar-link i,
+        .sidebar-nav ul .sidebar-item.selected>.sidebar-link .ti,
+        .sidebar-nav ul .sidebar-item>.sidebar-link.active i,
+        .sidebar-nav ul .sidebar-item>.sidebar-link.active .ti {
             color: var(--sf-white) !important;
         }
 
@@ -296,7 +292,6 @@
             }
 
         }
-
     </style>
 
 </head>
@@ -306,21 +301,14 @@
     <!-- ================= PRELOADER ================= -->
 
     <div class="preloader">
-        <img src="{{ asset('admin/assets/images/logos/favicon.png') }}"
-            alt="loading"
-            width="40">
+        <img src="{{ asset('admin/assets/images/logos/favicon.png') }}" alt="loading" width="40">
     </div>
 
 
     <!-- ================= MAIN WRAPPER ================= -->
 
-    <div class="page-wrapper"
-        id="main-wrapper"
-        data-layout="vertical"
-        data-navbarbg="skin6"
-        data-sidebartype="full"
-        data-sidebar-position="fixed"
-        data-header-position="fixed">
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+        data-sidebar-position="fixed" data-header-position="fixed">
 
 
         <!-- ================= SIDEBAR ================= -->
@@ -333,16 +321,14 @@
 
                 <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
 
-                    <a href="{{ route('Adminhome') }}"
-                        class="text-nowrap text-decoration-none">
+                    <a href="{{ route('Adminhome') }}" class="text-nowrap text-decoration-none">
 
                         <i class="fa-solid fa-leaf me-2"></i>
                         SurplusFood
 
                     </a>
 
-                    <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer"
-                        id="sidebarCollapse">
+                    <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
 
                         <i class="ti ti-x fs-6"></i>
 
@@ -353,8 +339,7 @@
 
                 <!-- SIDEBAR NAVIGATION -->
 
-                <nav class="sidebar-nav scroll-sidebar"
-                    data-simplebar="">
+                <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
 
                     <ul id="sidebarnav">
 
@@ -373,8 +358,7 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('Adminhome') }}">
+                            <a class="sidebar-link" href="{{ route('Adminhome') }}">
 
                                 <i class="ti ti-layout-dashboard"></i>
 
@@ -402,8 +386,7 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('category_view') }}">
+                            <a class="sidebar-link" href="{{ route('category_view') }}">
 
                                 <i class="ti ti-category"></i>
 
@@ -416,7 +399,7 @@
                         </li>
 
 
-                        <li class="sidebar-item">
+                        <!-- <li class="sidebar-item">
 
                             <a class="sidebar-link"
                                 href="{{ route('subcatregister') }}">
@@ -429,13 +412,12 @@
 
                             </a>
 
-                        </li>
+                        </li> -->
 
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('admin.foods') }}">
+                            <a class="sidebar-link" href="{{ route('admin.foods') }}">
 
                                 <i class="ti ti-tools-kitchen-2"></i>
 
@@ -463,8 +445,7 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('districtregister') }}">
+                            <a class="sidebar-link" href="{{ route('districtregister') }}">
 
                                 <i class="ti ti-map"></i>
 
@@ -479,8 +460,7 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('locationregister') }}">
+                            <a class="sidebar-link" href="{{ route('locationregister') }}">
 
                                 <i class="ti ti-map-pin"></i>
 
@@ -508,8 +488,7 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('admin.donors') }}">
+                            <a class="sidebar-link" href="{{ route('admin.donors') }}">
 
                                 <i class="ti ti-users"></i>
 
@@ -537,13 +516,108 @@
 
                         <li class="sidebar-item">
 
-                            <a class="sidebar-link"
-                                href="{{ route('donor_pending') }}">
+                            <a class="sidebar-link" href="{{ route('donor_pending') }}">
 
                                 <i class="ti ti-clipboard-check"></i>
 
                                 <span class="hide-menu">
-                                    Food Requests
+                                    Donor Requests
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                      
+<li class="sidebar-item">
+
+    <a class="sidebar-link" href="{{ route('admin.feedback') }}">
+
+        <i class="ti ti-star"></i>
+
+        <span class="hide-menu">
+            Buyer Feedback
+        </span>
+
+    </a>
+
+</li>
+                        <!-- REPORT MANAGEMENT -->
+
+                        <li class="nav-small-cap">
+
+                            <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
+
+                            <span class="hide-menu">
+                                REPORT MANAGEMENT
+                            </span>
+
+                        </li>
+
+                        <li class="sidebar-item">
+
+                            <a class="sidebar-link" href="{{ route('payment.report') }}">
+
+                                <i class="ti ti-report-money"></i>
+
+                                <span class="hide-menu">
+                                    Payment Report
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                        <li class="sidebar-item">
+
+                            <a class="sidebar-link" href="{{ route('food.report') }}">
+
+                                <i class="ti ti-chart-bar"></i>
+
+                                <span class="hide-menu">
+                                    Food Report
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                        <li class="sidebar-item">
+
+                            <a class="sidebar-link" href="{{ route('purchase.report') }}">
+
+                                <i class="ti ti-shopping-cart"></i>
+
+                                <span class="hide-menu">
+                                    Purchase Report
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                        <li class="sidebar-item">
+
+                            <a class="sidebar-link" href="{{ route('admin.donorreport') }}">
+
+                                <i class="ti ti-users"></i>
+
+                                <span class="hide-menu">
+                                    Donor Report
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                        <li class="sidebar-item">
+
+                            <a class="sidebar-link" href="{{ route('admin.foodinventoryreport') }}">
+
+                                <i class="ti ti-package"></i>
+
+                                <span class="hide-menu">
+                                    Food Inventory Report
                                 </span>
 
                             </a>
@@ -575,9 +649,7 @@
 
                         <li class="nav-item d-block d-xl-none">
 
-                            <a class="nav-link sidebartoggler"
-                                id="headerCollapse"
-                                href="javascript:void(0)">
+                            <a class="nav-link sidebartoggler" id="headerCollapse" href="javascript:void(0)">
 
                                 <i class="ti ti-menu-2"></i>
 
@@ -596,17 +668,11 @@
 
                             <li class="nav-item dropdown">
 
-                                <a class="nav-link"
-                                    href="javascript:void(0)"
-                                    id="drop2"
-                                    data-bs-toggle="dropdown"
+                                <a class="nav-link" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
                                     aria-expanded="false">
 
-                                    <img src="{{ asset('admin/assets/images/profile/user-1.jpg') }}"
-                                        alt="user"
-                                        width="40"
-                                        height="40"
-                                        class="rounded-circle">
+                                    <img src="{{ asset('admin/assets/images/profile/user-1.jpg') }}" alt="user"
+                                        width="40" height="40" class="rounded-circle">
 
                                 </a>
 
@@ -637,23 +703,16 @@
 
                                         <!-- LOGOUT -->
 
-                                        <form action="{{ route('logout') }}"
-                                            method="POST"
-                                            class="px-2">
+                                        <form action="{{ route('logout') }}" method="POST" class="px-2">
 
                                             @csrf
 
-                                            <button type="submit"
-                                                class="dropdown-item">
-
+                                            <button type="submit" class="dropdown-item">
                                                 <i class="ti ti-logout me-2"></i>
-
                                                 Logout
-
                                             </button>
 
                                         </form>
-
 
                                     </div>
 

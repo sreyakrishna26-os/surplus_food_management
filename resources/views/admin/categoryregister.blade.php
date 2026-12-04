@@ -171,7 +171,7 @@
 
 <div class="container-fluid category-page">
 
-```
+
 <!-- ================= PAGE HEADER ================= -->
 
 <div class="registration-header">
@@ -280,14 +280,13 @@
                 </button>
 
 
-                <a href="{{ route('category_insert') }}"
-                   class="btn btn-cancel">
+                <a href="{{ route('categoryregister') }}"
+   class="btn btn-cancel">
 
-                    <i class="fas fa-times me-1"></i>
-                    Cancel
+    <i class="fas fa-times me-1"></i>
+    Cancel
 
-                </a>
-
+</a>
 
                 <a href="{{ route('category_view') }}"
                    class="btn btn-view">
@@ -303,6 +302,23 @@
         </form>
 
     </div>
+
+</div>
+
+<!-- ================= BACK TO ADMIN HOME BUTTON ================= -->
+
+<div class="text-end mt-4 mb-3">
+
+    <a href="{{ route('Adminhome') }}"
+       class="btn btn-success"
+       style="padding: 11px 25px;
+              border-radius: 8px;
+              font-weight: 500;">
+
+        <i class="fas fa-arrow-left me-2"></i>
+        Back to Admin Home
+
+    </a>
 
 </div>
 

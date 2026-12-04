@@ -833,8 +833,23 @@
         </div>
 
     </div>
+        <!-- BACK BUTTON -->
+
+    <div class="back-button-wrapper">
+
+        <a href="{{ route('locationregister') }}"
+           class="btn-back">
+
+            <i class="fas fa-arrow-left"></i>
+            Back
+
+        </a>
+
+    </div>
 
 </div>
+
+
 
 
 <!-- =====================================================

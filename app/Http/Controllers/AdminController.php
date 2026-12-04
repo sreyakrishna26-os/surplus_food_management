@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Subcategory;
@@ -260,6 +263,10 @@ public function donor_pending()
 |--------------------------------------------------------------------------
 */
 
+
+
+
+
 public function donor_accept($donor_id)
 {
     $donor = tbl_donor::findOrFail($donor_id);
@@ -442,5 +449,152 @@ public function food_accept($food_id)
     }
 
 
+public function removeDonor(Request $request, $donor_id)
+{
+  
+    // Verify that the logged-in account is an active admin.
+    $admin = DB::table('tbl_logins')
+        ->where('login_id', Auth::id())
+        ->first();
+
+    if (
+        !$admin ||
+        strtolower($admin->role) !== 'admin' ||
+        strtolower($admin->status) !== 'active'
+    ) {
+        abort(403, 'Only an active admin can remove a donor.');
+    }
+
+// Validate the reason and explanation.
+    $validated = $request->validate([
+        'reason' => [
+            'required',
+            'in:Food safety policy violation,Expired or spoiled food supplied,Repeated verified food quality complaints,False or misleading food information,Food handling or storage violation,Other verified violation',
+        ],
+        'explanation' => 'required|string|min:10|max:2000',
+    ]);
+
+    $donor = DB::table('tbl_donors')
+        ->where('donor_id', $donor_id)
+        ->first();
+
+    if (!$donor) {
+        return redirect()->back()
+            ->with('error', 'Donor not found.');
+    }
+
+    if ($donor->status === 'Removed') {
+        return redirect()->back()
+            ->with('error', 'This donor has already been removed.');
+    }
+
+    // Save the removal and deactivate the accounts in one transaction.
+    DB::transaction(function () use (
+        $donor,
+        $admin,
+        $validated
+    ) {
+        DB::table('tbl_donor_removals')->insert([
+            'donor_id' => $donor->donor_id,
+            'admin_login_id' => $admin->login_id,
+            'reason' => $validated['reason'],
+            'explanation' => $validated['explanation'],
+            'removed_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        DB::table('tbl_donors')
+            ->where('donor_id', $donor->donor_id)
+            ->update(['status' => 'Removed']);
+
+        DB::table('tbl_logins')
+            ->where('login_id', $donor->login_id)
+            ->update(['status' => 'Removed']);
+
+        // Disable the donor's food listings without deleting them.
+        DB::table('tbl_foods')
+            ->where('donor_id', $donor->donor_id)
+            ->where('status', 'Active')
+            ->update(['status' => 'Inactive']);
+    });
+
+    // Send the email after the database transaction succeeds.
+    try {
+        Mail::raw(
+            "Dear {$donor->donor_name},\n\n"
+            . "Your donor account on Surplus+ has been deactivated "
+            . "following an administrative review.\n\n"
+            . "Reason: {$validated['reason']}\n\n"
+            . "Details: {$validated['explanation']}\n\n"
+            . "If you believe this decision needs clarification, "
+            . "please contact the Surplus+ administrator.\n\n"
+            . "Regards,\nSurplus+ Administration",
+            function ($message) use ($donor) {
+                $message->to($donor->donor_email)
+                    ->subject('Surplus+ Donor Account Deactivation Notice');
+            }
+        );
+
+        return redirect()->back()->with(
+            'success',
+            'Donor deactivated successfully. Email notification sent.'
+        );
+
+    } catch (\Throwable $e) {
+        Log::error('Donor removal email failed', [
+            'donor_id' => $donor->donor_id,
+            'error' => $e->getMessage(),
+        ]);
+
+        return redirect()->back()->with(
+            'warning',
+            'Donor deactivated and removal recorded, but the email could not be sent. Please check the mail configuration and notify the donor.'
+        );
+    }
+}
+
+
+public function feedbackview(Request $request)
+{
+    // Get all donors for dropdown
+    $donors = DB::table('tbl_donors')
+        ->orderBy('donor_name')
+        ->get();
+
+    // Get selected donor ID
+    $donorId = $request->donor_id;
+
+    // Fetch feedback with buyer, food and donor details
+    $feedbacks = DB::table('tbl_feedback as f')
+        ->join('tbl_purchaserequests as pr', 'f.request_id', '=', 'pr.request_id')
+        ->join('tbl_buyers as b', 'f.buyer_id', '=', 'b.buyer_id')
+        ->join('tbl_foods as food', 'pr.food_id', '=', 'food.food_id')
+        ->join('tbl_donors as d', 'food.donor_id', '=', 'd.donor_id')
+        ->select(
+            'f.feedback_id',
+            'f.rating',
+            'f.freshness_rating',
+            'f.quality_rating',
+            'f.packaging_rating',
+            'f.comments',
+            'f.feedback_date',
+            'b.buyer_name',
+            'food.food_name',
+            'd.donor_id',
+            'd.donor_name'
+        )
+        ->when($donorId, function ($query) use ($donorId) {
+            $query->where('d.donor_id', $donorId);
+        })
+        ->orderBy('f.feedback_date', 'desc')
+        ->get();
+
+    return view('Admin.feedbackview', compact(
+        'donors',
+        'feedbacks',
+        'donorId'
+    ));
+}
     
 }

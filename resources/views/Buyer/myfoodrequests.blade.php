@@ -385,47 +385,89 @@
        ACTION BUTTONS
     ========================================================= */
 
-    .action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 13px;
-        border-radius: 7px;
-        text-decoration: none !important;
-        font-size: 12px;
-        font-weight: 700;
-        transition: 0.2s ease;
-        white-space: nowrap;
-    }
+    
+/* =========================================================
+   ACTION COLUMN - ALIGNED LAYOUT
+========================================================= */
 
-    .pay-btn {
-        background: #39a900;
-        color: white !important;
-    }
+.requests-table thead th:last-child {
+    min-width: 165px;
+    text-align: center;
+}
 
-    .pay-btn:hover {
-        background: #2e8500;
-        color: white !important;
-        transform: translateY(-1px);
-    }
+.requests-table tbody td:last-child {
+    min-width: 165px;
+    vertical-align: middle;
+    padding: 14px 17px;
+}
 
-    .receipt-btn {
-        background: #f7b733;
-        color: #222 !important;
-    }
 
-    .receipt-btn:hover {
-        background: #db9b16;
-        color: #222 !important;
-        transform: translateY(-1px);
-    }
+.request-action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 100%;
+}
 
-    .waiting {
-        color: #999;
-        font-size: 12px;
-        font-weight: 600;
-        white-space: nowrap;
-    }
+.request-action .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 9px 11px;
+    gap: 5px;
+    box-sizing: border-box;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.request-action .waiting {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.request-action .waiting i {
+    flex-shrink: 0;
+}
+
+.request-action .feedback-submitted {
+    color: #6f7b72;
+    font-size: 11px;
+}
+
+.request-action .feedback-submitted i {
+    color: #299c52;
+}
+
+.request-action .feedback-btn {
+    background: #218c49;
+    border: 1px solid #218c49;
+    color: #fff !important;
+}
+
+.request-action .feedback-btn:hover {
+    background: #176f38;
+    border-color: #176f38;
+    color: #fff !important;
+}
+
+/* Give the Action column enough space */
+.requests-table thead th:last-child,
+.requests-table tbody td:last-child {
+    min-width: 260px;
+    vertical-align: middle;
+}
 
 
     /* =========================================================
@@ -888,78 +930,81 @@
                                     </td>
 
 
-                                    {{-- ACTION --}}
-
-                                    <td>
+                                   {{-- ACTION --}}
 
 
-                                        {{-- PAYMENT COMPLETED --}}
+{{-- ACTION --}}
+<td>
+    <div class="request-action">
 
-                                        @if($request->payment &&
-                                            $request->payment->payment_status == 'Paid')
+        {{-- PAYMENT COMPLETED --}}
+        @if($request->payment &&
+            $request->payment->payment_status == 'Paid')
 
-                                            <a
-                                                href="{{ route('buyer.payment.receipt', $request->payment->payment_id) }}"
-                                                class="action-btn receipt-btn"
-                                            >
+            {{-- VIEW RECEIPT --}}
+            <a
+                href="{{ route('buyer.payment.receipt', $request->payment->payment_id) }}"
+                class="action-btn receipt-btn"
+            >
+                <i class="fas fa-receipt"></i>
+                View Receipt
+            </a>
 
-                                                <i class="fas fa-receipt me-1"></i>
+            {{-- FEEDBACK STATUS OR BUTTON --}}
+            @if($request->feedback)
 
-                                                View Receipt
+                <span class="waiting feedback-submitted">
+                    <i class="fas fa-check-circle"></i>
+                    Feedback Submitted
+                </span>
 
-                                            </a>
+            @else
 
+                <a
+                    href="{{ route('buyer.feedback.create', $request->request_id) }}"
+                    class="action-btn feedback-btn"
+                >
+                    <i class="fas fa-star"></i>
+                    Give Feedback
+                </a>
 
-                                        {{-- ACCEPTED --}}
+            @endif
 
-                                        @elseif($request->status == 'Accepted')
+        {{-- ACCEPTED --}}
+        @elseif($request->status == 'Accepted')
 
-                                            <a
-                                                href="{{ route('buyer.payment', $request->request_id) }}"
-                                                class="action-btn pay-btn"
-                                            >
+            <a
+                href="{{ route('buyer.payment', $request->request_id) }}"
+                class="action-btn pay-btn"
+            >
+                <i class="fas fa-credit-card"></i>
+                Pay Now
+            </a>
 
-                                                <i class="fas fa-credit-card me-1"></i>
+        {{-- PENDING --}}
+        @elseif($request->status == 'Pending')
 
-                                                Pay Now
+            <span class="waiting">
+                Waiting for donor
+            </span>
 
-                                            </a>
+        {{-- REJECTED --}}
+        @elseif($request->status == 'Rejected')
 
+            <span class="waiting">
+                No Payment
+            </span>
 
-                                        {{-- PENDING --}}
+        @else
 
-                                        @elseif($request->status == 'Pending')
+            <span class="waiting">
+                Payment Pending
+            </span>
 
-                                            <span class="waiting">
+        @endif
 
-                                                Waiting for donor
-
-                                            </span>
-
-
-                                        {{-- REJECTED --}}
-
-                                        @elseif($request->status == 'Rejected')
-
-                                            <span class="waiting">
-
-                                                No Payment
-
-                                            </span>
-
-
-                                        @else
-
-                                            <span class="waiting">
-
-                                                Payment Pending
-
-                                            </span>
-
-                                        @endif
-
-
-                                    </td>
+    </div>
+</td>
 
                                 </tr>
 

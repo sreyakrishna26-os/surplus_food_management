@@ -57,18 +57,14 @@ class AuthenticatedSessionController extends Controller
             ]);
     }
 
-    public function destroy(Request $request): RedirectResponse
-    {
-        // Logout user
-        Auth::guard('web')->logout();
+  public function destroy(Request $request): RedirectResponse
+{
+    Auth::guard('web')->logout();
 
-        // Clear session
-        $request->session()->invalidate();
+    $request->session()->invalidate();
 
-        // Regenerate CSRF token
-        $request->session()->regenerateToken();
+    $request->session()->regenerateToken();
 
-        // Redirect to GUEST PAGE
-        return redirect('/');
-    }
+    return redirect()->route('login');
+}
 }

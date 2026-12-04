@@ -1,723 +1,434 @@
+
 @extends('layouts.Buyermaster')
 
 @section('content')
 
 <style>
 
-/* =========================================================
-   SURPLUS AVAILABLE FOODS PAGE
-========================================================= */
+/* =================================================
+   PAGE
+================================================= */
 
 .foods-page {
-    background: #f7fbf4;
+    background: #f7f9f8;
     min-height: 100vh;
-    padding-bottom: 80px;
-    color: #26352b;
+    padding: 40px 20px 70px;
 }
 
-/* =========================================================
-   NOTIFICATIONS
-========================================================= */
-
-.message-box {
-    position: fixed;
-    top: 90px;
-    right: 25px;
-    z-index: 9999;
-    min-width: 320px;
-    max-width: 430px;
-    padding: 15px 20px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.14);
-    animation: slideIn 0.4s ease;
+.foods-container {
+    max-width: 1200px;
+    margin: auto;
 }
 
-.success-message {
-    background: #e7f6ed;
-    color: #176b3a;
-    border: 1px solid #c8ead5;
-}
 
-.error-message {
-    background: #fdeaea;
-    color: #a32929;
-    border: 1px solid #f4caca;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.message-hide {
-    animation: fadeOut 0.5s ease forwards;
-}
-
-@keyframes fadeOut {
-    from {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    to {
-        opacity: 0;
-        transform: translateX(35px);
-    }
-}
-
-/* =========================================================
+/* =================================================
    HERO
-========================================================= */
+================================================= */
 
 .foods-hero {
-    position: relative;
-    overflow: hidden;
-    background:
-        linear-gradient(
-            135deg,
-            #143d27 0%,
-            #1d6039 55%,
-            #31834d 100%
-        );
-    padding: 68px 20px 82px;
-    color: white;
-}
-
-.foods-hero::before {
-    content: "";
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.045);
-    top: -210px;
-    left: -100px;
-}
-
-.foods-hero::after {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.035);
-    bottom: -280px;
-    right: -120px;
-}
-
-.hero-content {
-    max-width: 900px;
-    margin: auto;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-}
-
-.hero-icon {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 27px;
-}
-
-.hero-tag {
-    display: inline-block;
-    padding: 7px 17px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
+    background: linear-gradient(
+        135deg,
+        #eef8f2,
+        #ffffff
+    );
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 30px;
+    border: 1px solid #e3eee7;
 }
 
 .foods-hero h1 {
-    margin: 0 0 13px;
-    font-size: 42px;
-    line-height: 1.2;
-    font-weight: 800;
+    margin: 0 0 10px;
+    color: #244b36;
+    font-size: 32px;
+    font-weight: 700;
 }
 
 .foods-hero p {
-    max-width: 650px;
-    margin: auto;
-    color: rgba(255,255,255,0.84);
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-/* =========================================================
-   FILTER
-========================================================= */
-
-.filter-section {
-    max-width: 1180px;
-    margin: -30px auto 42px;
-    padding: 0 20px;
-    position: relative;
-    z-index: 10;
-}
-
-.filter-card {
-    background: white;
-    border: 1px solid #e6eee6;
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 12px 35px rgba(27, 65, 39, 0.09);
-}
-
-.filter-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.filter-heading-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: #e5f4e9;
-    color: #1d6039;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.filter-title {
-    color: #20372a;
-    font-size: 14px;
-    font-weight: 750;
     margin: 0;
+    color: #68766f;
+    font-size: 15px;
 }
 
-.filter-subtitle {
-    color: #89938d;
-    font-size: 11px;
-    margin: 2px 0 0;
+
+/* =================================================
+   FILTER BOX
+================================================= */
+
+.filter-box {
+    background: #ffffff;
+    border: 1px solid #e1e8e3;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
 
-.filter-container {
+.filter-box form {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr auto auto;
-    gap: 12px;
-    align-items: center;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
 }
 
-.filter-container select {
-    height: 46px;
+.filter-group {
+    min-width: 0;
+}
+
+.search-group {
+    min-width: 0;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #405148;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-group select,
+.filter-group input {
     width: 100%;
-    border: 1px solid #dfe7e0;
-    border-radius: 9px;
-    padding: 0 35px 0 13px;
-    background: #fbfdfb;
-    color: #435148;
+    height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #d9dfdb;
+    border-radius: 8px;
+    padding: 10px 12px;
     font-size: 13px;
     outline: none;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.filter-container select:focus {
-    border-color: #39a900;
     background: white;
-    box-shadow: 0 0 0 3px rgba(57,169,0,0.08);
+    color: #405148;
 }
 
-.apply-btn,
-.reset-btn {
-    height: 46px;
-    padding: 0 20px;
-    border-radius: 9px;
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #2d8c5a;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    height: 42px;
+}
+
+.filter-button,
+.clear-button {
+    height: 42px;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
     white-space: nowrap;
-    transition: 0.25s ease;
 }
 
-.apply-btn {
+.filter-button {
     border: none;
-    background: #39a900;
+    border-radius: 8px;
+    background: #36a269;
     color: white;
-}
-
-.apply-btn:hover {
-    background: #2e8500;
-    color: white;
-    transform: translateY(-1px);
-}
-
-.reset-btn {
-    background: #f0f3f0;
-    color: #46554b;
-}
-
-.reset-btn:hover {
-    background: #e2e9e3;
-    color: #26382c;
-}
-
-/* =========================================================
-   FOOD CONTAINER
-========================================================= */
-
-.foods-container {
-    max-width: 1180px;
-    margin: auto;
-    padding: 0 20px;
-}
-
-/* =========================================================
-   HEADING
-========================================================= */
-
-.foods-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 25px;
-}
-
-.heading-left h2 {
-    margin: 0;
-    color: #1f3527;
-    font-size: 27px;
-    font-weight: 800;
-}
-
-.heading-left p {
-    margin: 6px 0 0;
-    color: #7c8980;
+    padding: 10px 20px;
+    cursor: pointer;
     font-size: 13px;
+    font-weight: 600;
 }
 
-.food-count {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 15px;
-    border-radius: 30px;
-    background: #e5f4e9;
-    color: #21683b;
-    font-size: 12px;
+.filter-button:hover {
+    background: #2d8c5a;
+}
+
+.clear-button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #d9dfdb;
+    background: #ffffff;
+    color: #53635a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.clear-button:hover {
+    background: #f4f7f5;
+}
+
+
+/* =================================================
+   SECTION HEADER
+================================================= */
+
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin: 0;
+    color: #244b36;
+    font-size: 24px;
     font-weight: 700;
 }
 
-/* =========================================================
+.section-subtitle {
+    margin-top: 6px;
+    color: #78847e;
+    font-size: 13px;
+}
+
+
+/* =================================================
+   SUGGESTED SECTION
+================================================= */
+
+.suggested-section {
+    margin-bottom: 45px;
+}
+
+.suggested-header {
+    background: #eef8f2;
+    border: 1px solid #dceee3;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+}
+
+.suggested-title {
+    margin: 0;
+    color: #245d3b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.suggested-subtitle {
+    margin-top: 5px;
+    color: #6d7c73;
+    font-size: 13px;
+}
+
+
+/* =================================================
    FOOD GRID
-========================================================= */
+================================================= */
 
 .food-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 24px;
 }
 
-/* =========================================================
+
+/* =================================================
    FOOD CARD
-========================================================= */
+================================================= */
 
 .food-card {
-    background: white;
-    border-radius: 17px;
+    background: #ffffff;
+    border-radius: 15px;
     overflow: hidden;
-    border: 1px solid #e6eee7;
-    box-shadow: 0 6px 22px rgba(24,55,35,0.07);
-    transition: all 0.3s ease;
-    position: relative;
+    border: 1px solid #e2e8e4;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    transition: 0.25s ease;
 }
 
 .food-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 38px rgba(24,55,35,0.13);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
 }
 
-/* =========================================================
-   FOOD IMAGE
-========================================================= */
-
 .food-image-wrapper {
-    height: 225px;
     position: relative;
+    width: 100%;
+    height: 210px;
     overflow: hidden;
-    background: #edf3ee;
+    background: #f0f2f1;
 }
 
 .food-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.45s ease;
 }
-
-.food-card:hover .food-image {
-    transform: scale(1.06);
-}
-
-.food-image-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 8px;
-    color: #89958d;
-    background: #edf3ee;
-    font-size: 13px;
-}
-
-.placeholder-icon {
-    font-size: 30px;
-}
-
-/* =========================================================
-   IMAGE BADGES
-========================================================= */
-
-.available-badge {
-    position: absolute;
-    top: 13px;
-    right: 13px;
-    padding: 7px 12px;
-    border-radius: 20px;
-    background: #e3f5e8;
-    color: #176638;
-    font-size: 10px;
-    font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.available-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 5px;
-    border-radius: 50%;
-    background: #39a900;
-}
-
-.discount-badge {
-    position: absolute;
-    top: 13px;
-    left: 13px;
-    padding: 7px 11px;
-    border-radius: 20px;
-    background: #f7b733;
-    color: #3e2b00;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-/* =========================================================
-   CONTENT
-========================================================= */
 
 .food-content {
-    padding: 20px;
-}
-
-.food-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
+    padding: 18px;
 }
 
 .food-name {
-    margin: 0;
-    color: #20372a;
-    font-size: 20px;
-    line-height: 1.25;
-    font-weight: 800;
+    margin: 0 0 8px;
+    color: #294637;
+    font-size: 19px;
+    font-weight: 700;
 }
 
 .food-type {
     display: inline-block;
-    margin-top: 8px;
-    padding: 5px 9px;
-    border-radius: 5px;
-    background: #f2f5f3;
-    color: #718078;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eef7f1;
+    color: #2f8756;
     font-size: 11px;
     font-weight: 600;
+    margin-bottom: 12px;
 }
-
-/* =========================================================
-   FOOD INFORMATION
-========================================================= */
 
 .food-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-top: 18px;
-}
-
-.info-item {
-    min-width: 0;
-    padding: 10px 11px;
-    border-radius: 9px;
-    background: #f7f9f7;
-    border: 1px solid #f0f3f0;
-}
-
-.info-label {
-    display: block;
-    margin-bottom: 4px;
-    color: #89948c;
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.info-value {
-    display: block;
-    color: #304238;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* =========================================================
-   PRICE
-========================================================= */
-
-.price-section {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid #edf0ed;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
 }
 
-.price-left {
-    display: flex;
-    align-items: baseline;
-    gap: 9px;
-}
-
-.offer-price {
-    color: #168348;
-    font-size: 24px;
-    font-weight: 850;
-}
-
-.old-price {
-    color: #9ba29d;
-    text-decoration: line-through;
-    font-size: 12px;
-}
-
-.price-label {
-    display: block;
-    color: #8a938d;
-    font-size: 9px;
-    margin-bottom: 2px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-/* =========================================================
-   QUANTITY / EXPIRY
-========================================================= */
-
-.food-meta {
-    margin-top: 10px;
+.food-info-row {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-}
-
-.meta-item {
-    color: #7e8982;
-    font-size: 11px;
-}
-
-.meta-item strong {
-    color: #405148;
-}
-
-/* =========================================================
-   ORDER BUTTON
-========================================================= */
-
-.order-btn {
-    width: 100%;
-    height: 47px;
-    margin-top: 18px;
-    border: none;
-    border-radius: 9px;
-    background: #39a900;
-    color: white;
     font-size: 13px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: all 0.25s ease;
 }
 
-.order-btn:hover {
-    background: #2e8500;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(57,169,0,0.22);
+.food-info-label {
+    color: #7a857f;
 }
 
-.order-btn i {
-    margin-left: 6px;
+.food-info-value {
+    color: #405148;
+    font-weight: 600;
+    text-align: right;
 }
 
-/* =========================================================
-   EMPTY STATE
-========================================================= */
-
-.empty-foods {
-    background: white;
-    border: 1px solid #e7eee7;
-    border-radius: 17px;
-    text-align: center;
-    padding: 75px 20px;
-    box-shadow: 0 6px 22px rgba(0,0,0,0.04);
-}
-
-.empty-icon {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #e5f4e9;
-    color: #1d6039;
+.price-section {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 29px;
+    gap: 10px;
+    margin: 14px 0;
 }
 
-.empty-foods h3 {
-    margin: 0 0 8px;
-    color: #293b30;
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.empty-foods p {
-    margin: 0;
-    color: #818b84;
+.original-price {
+    color: #9aa39e;
+    text-decoration: line-through;
     font-size: 13px;
 }
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+.offer-price {
+    color: #23834e;
+    font-size: 21px;
+    font-weight: 700;
+}
 
-@media (max-width: 1050px) {
+.view-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 15px;
+    border-radius: 8px;
+    background: #36a269;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.view-button:hover {
+    background: #2d8c5a;
+    color: white;
+}
+
+
+/* =================================================
+   COUNTDOWN
+================================================= */
+
+.expiry-box {
+    margin-top: 12px;
+    padding: 9px 10px;
+    background: #fff7e8;
+    border: 1px solid #f1dfb9;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.expiry-label {
+    display: block;
+    font-size: 10px;
+    color: #967642;
+    margin-bottom: 3px;
+}
+
+.countdown {
+    font-size: 13px;
+    color: #b2761b;
+    font-weight: 700;
+}
+
+
+/* =================================================
+   EMPTY MESSAGE
+================================================= */
+
+.empty-box {
+    background: #ffffff;
+    border: 1px solid #e1e8e3;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #7a857f;
+    font-size: 14px;
+}
+
+
+/* =================================================
+   RESPONSIVE
+================================================= */
+
+@media (max-width: 992px) {
+
+    .filter-box form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-actions {
+        grid-column: span 2;
+    }
 
     .food-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .filter-container {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .apply-btn,
-    .reset-btn {
-        width: 100%;
-    }
 }
 
-@media (max-width: 700px) {
+
+@media (max-width: 650px) {
+
+    .foods-page {
+        padding: 25px 12px 50px;
+    }
 
     .foods-hero {
-        padding: 50px 18px 65px;
+        padding: 25px 20px;
     }
 
     .foods-hero h1 {
-        font-size: 30px;
+        font-size: 26px;
     }
 
-    .foods-hero p {
-        font-size: 14px;
-    }
-
-    .hero-icon {
-        width: 55px;
-        height: 55px;
-        font-size: 23px;
-    }
-
-    .filter-container {
+    .filter-box form {
         grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        grid-column: span 1;
+    }
+
+    .filter-button,
+    .clear-button {
+        flex: 1;
     }
 
     .food-grid {
         grid-template-columns: 1fr;
     }
 
-    .foods-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .food-count {
-        align-self: flex-start;
-    }
-
-    .message-box {
-        left: 15px;
-        right: 15px;
-        top: 80px;
-        min-width: auto;
-    }
-}
-
-@media (max-width: 420px) {
-
-    .foods-container {
-        padding: 0 14px;
-    }
-
-    .filter-section {
-        padding: 0 14px;
-    }
-
-    .food-image-wrapper {
-        height: 205px;
-    }
-
-    .food-content {
-        padding: 17px;
-    }
-
-    .foods-hero h1 {
-        font-size: 26px;
-    }
 }
 
 </style>
@@ -725,111 +436,67 @@
 
 <div class="foods-page">
 
-
-    {{-- =====================================================
-         SUCCESS MESSAGE
-    ====================================================== --}}
-
-    @if(session('success'))
-
-        <div id="notification" class="message-box success-message">
-
-            <i class="fas fa-check-circle me-2"></i>
-
-            {{ session('success') }}
-
-        </div>
-
-    @endif
+    <div class="foods-container">
 
 
-    {{-- =====================================================
-         ERROR MESSAGE
-    ====================================================== --}}
+        {{-- =================================================
+             HERO
+        ================================================= --}}
 
-    @if(session('error'))
+        <div class="foods-hero">
 
-        <div id="notification" class="message-box error-message">
-
-            <i class="fas fa-exclamation-circle me-2"></i>
-
-            {{ session('error') }}
-
-        </div>
-
-    @endif
-
-
-    {{-- =====================================================
-         HERO
-    ====================================================== --}}
-
-    <section class="foods-hero">
-
-        <div class="hero-content">
-
-            <div class="hero-icon">
-                <i class="fas fa-utensils"></i>
-            </div>
-
-            <span class="hero-tag">
-                SURPLUS FOOD MARKETPLACE
-            </span>
-
-            <h1>
-                Discover Surplus Food Near You
-            </h1>
+            <h1>Available Foods</h1>
 
             <p>
-                Find quality surplus food from local donors at affordable prices
-                while helping reduce unnecessary food waste.
+                Discover fresh surplus food available for purchase.
             </p>
 
         </div>
 
-    </section>
 
 
-    {{-- =====================================================
-         FILTER SECTION
-    ====================================================== --}}
+        {{-- =================================================
+             FILTER BOX
+        ================================================= --}}
 
-    <div class="filter-section">
+        <div class="filter-box">
 
-        <div class="filter-card">
+            <form method="GET"
+                  action="{{ route('buyer.foods') }}">
 
-            <div class="filter-heading">
 
-                <div class="filter-heading-icon">
-                    <i class="fas fa-sliders-h"></i>
+                {{-- SEARCH FOOD --}}
+
+                <div class="filter-group search-group">
+
+                    <label for="search">
+                        Search Food
+                    </label>
+
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Search food..."
+                    >
+
                 </div>
 
-                <div>
-
-                    <p class="filter-title">
-                        Find What You're Looking For
-                    </p>
-
-                    <p class="filter-subtitle">
-                        Filter available foods by location, category or price.
-                    </p>
-
-                </div>
-
-            </div>
 
 
-            <form
-                method="GET"
-                action="{{ route('buyer.foods') }}"
-            >
+                {{-- LOCATION --}}
 
-                <div class="filter-container">
+                <div class="filter-group">
 
+                    <label for="location_id">
+                        Location
+                    </label>
 
-                    {{-- LOCATION --}}
-
-                    <select name="location_id">
+                    <select
+                        name="location_id"
+                        id="location_id"
+                    >
 
                         <option value="">
                             All Locations
@@ -841,60 +508,49 @@
                                 value="{{ $location->location_id }}"
                                 {{ request('location_id') == $location->location_id ? 'selected' : '' }}
                             >
-
                                 {{ $location->location_name }}
-
                             </option>
 
                         @endforeach
 
                     </select>
 
-
-                    {{-- CATEGORY --}}
-
-                    <select name="cid">
-
-                        <option value="">
-                            All Categories
-                        </option>
-
-                        @foreach($categories as $category)
-
-                            <option
-                                value="{{ $category->cid }}"
-                                {{ request('cid') == $category->cid ? 'selected' : '' }}
-                            >
-
-                                {{ $category->cname }}
-
-                            </option>
-
-                        @endforeach
-
-                    </select>
+                </div>
 
 
-                    {{-- SORT --}}
 
-                    <select name="sort">
+                {{-- SORT --}}
 
-                        <option value="">
-                            Sort By
+                <div class="filter-group">
+
+                    <label for="sort">
+                        Sort By
+                    </label>
+
+                    <select
+                        name="sort"
+                        id="sort"
+                    >
+
+                        <option
+                            value=""
+                            {{ !request('sort') ? 'selected' : '' }}
+                        >
+                            Default
                         </option>
 
                         <option
                             value="new"
                             {{ request('sort') == 'new' ? 'selected' : '' }}
                         >
-                            Newly Registered
+                            Newest First
                         </option>
 
                         <option
                             value="old"
                             {{ request('sort') == 'old' ? 'selected' : '' }}
                         >
-                            Old Registered
+                            Oldest First
                         </option>
 
                         <option
@@ -913,401 +569,390 @@
 
                     </select>
 
+                </div>
 
-                    {{-- APPLY --}}
+
+
+                {{-- BUTTONS --}}
+
+                <div class="filter-actions">
 
                     <button
                         type="submit"
-                        class="apply-btn"
+                        class="filter-button"
                     >
-
-                        <i class="fas fa-filter"></i>
-
-                        Apply
-
+                        Filter
                     </button>
-
-
-                    {{-- RESET --}}
 
                     <a
                         href="{{ route('buyer.foods') }}"
-                        class="reset-btn"
+                        class="clear-button"
                     >
-
-                        <i class="fas fa-redo-alt"></i>
-
-                        Reset
-
+                        Clear
                     </a>
 
                 </div>
+
 
             </form>
 
         </div>
 
-    </div>
 
 
-    {{-- =====================================================
-         FOOD LIST
-    ====================================================== --}}
+        {{-- =================================================
+             SUGGESTED FOR YOU
+        ================================================= --}}
 
-    <div class="foods-container">
+        @if($recommendedFoods->count() > 0)
 
+            <div class="suggested-section">
 
-        @php
+                <div class="suggested-header">
 
-            $availableFoods = $foods->where('food_quantity', '>', 0);
+                    <h2 class="suggested-title">
+                        Suggested For You
+                    </h2>
 
-        @endphp
+                    <div class="suggested-subtitle">
+                        Recommendations based on your previous
+                        searches and paid purchases.
+                    </div>
 
+                </div>
 
-        <div class="foods-heading">
 
-            <div class="heading-left">
+                <div class="food-grid">
 
-                <h2>
-                    Available Foods
-                </h2>
+                    @foreach($recommendedFoods as $food)
 
-                <p>
-                    Fresh surplus items currently available from our donors.
-                </p>
+                        <div class="food-card">
 
-            </div>
+                            <div class="food-image-wrapper">
 
+                                @if($food->food_image)
 
-            <span class="food-count">
+                                    <img
+                                        src="{{ asset('food_images/' . $food->food_image) }}"
+                                        class="food-image"
+                                        alt="{{ $food->food_name }}"
+                                    >
 
-                <i class="fas fa-utensils"></i>
+                                @else
 
-                {{ $availableFoods->count() }}
+                                    <div style="
+                                        width:100%;
+                                        height:100%;
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                        color:#8a958e;
+                                        font-size:13px;
+                                    ">
+                                        No Image
+                                    </div>
 
-                {{ $availableFoods->count() == 1 ? 'Food' : 'Foods' }}
+                                @endif
 
-                Available
+                            </div>
 
-            </span>
 
-        </div>
+                            <div class="food-content">
 
+                                <h3 class="food-name">
+                                    {{ $food->food_name }}
+                                </h3>
 
-        @if($availableFoods->count() > 0)
 
-
-            <div class="food-grid">
-
-
-                @foreach($availableFoods as $food)
-
-
-                    @php
-
-                        $discount = 0;
-
-                        if (
-                            $food->food_price > 0 &&
-                            $food->food_offerprice < $food->food_price
-                        ) {
-                            $discount = round(
-                                (($food->food_price - $food->food_offerprice)
-                                / $food->food_price) * 100
-                            );
-                        }
-
-                    @endphp
-
-
-                    <div class="food-card">
-
-
-                        {{-- =================================================
-                             IMAGE
-                        ================================================== --}}
-
-                        <div class="food-image-wrapper">
-
-
-                            @if($food->food_image)
-
-                                <img
-                                    src="{{ asset('food_images/' . $food->food_image) }}"
-                                    alt="{{ $food->food_name }}"
-                                    class="food-image"
-                                >
-
-                            @else
-
-                                <div class="food-image-placeholder">
-
-                                    <span class="placeholder-icon">
-                                        <i class="fas fa-utensils"></i>
-                                    </span>
-
-                                    No Image Available
-
-                                </div>
-
-                            @endif
-
-
-                            {{-- AVAILABLE --}}
-
-                            <span class="available-badge">
-
-                                <span class="available-dot"></span>
-
-                                Available
-
-                            </span>
-
-
-                            {{-- DISCOUNT --}}
-
-                            @if($discount > 0)
-
-                                <span class="discount-badge">
-
-                                    {{ $discount }}% OFF
-
-                                </span>
-
-                            @endif
-
-
-                        </div>
-
-
-                        {{-- =================================================
-                             CONTENT
-                        ================================================== --}}
-
-                        <div class="food-content">
-
-
-                            <div class="food-title-row">
-
-                                <div>
-
-                                    <h3 class="food-name">
-                                        {{ $food->food_name }}
-                                    </h3>
+                                @if($food->food_type)
 
                                     <span class="food-type">
                                         {{ $food->food_type }}
                                     </span>
 
-                                </div>
-
-                            </div>
+                                @endif
 
 
-                            {{-- =================================================
-                                 INFORMATION
-                            ================================================== --}}
+                                <div class="food-info">
 
-                            <div class="food-info">
+                                    <div class="food-info-row">
 
-
-                                {{-- DONOR --}}
-
-                                <div class="info-item">
-
-                                    <span class="info-label">
-                                        Donor
-                                    </span>
-
-                                    <span class="info-value">
-                                        {{ $food->donor->donor_name ?? 'N/A' }}
-                                    </span>
-
-                                </div>
-
-
-                                {{-- LOCATION --}}
-
-                                <div class="info-item">
-
-                                    <span class="info-label">
-                                        Location
-                                    </span>
-
-                                    <span class="info-value">
-                                        {{ $food->donor->location->location_name ?? 'N/A' }}
-                                    </span>
-
-                                </div>
-
-
-                                {{-- CATEGORY --}}
-
-                                <div class="info-item">
-
-                                    <span class="info-label">
-                                        Category
-                                    </span>
-
-                                    <span class="info-value">
-                                        {{ $food->subcategory->category->cname ?? 'N/A' }}
-                                    </span>
-
-                                </div>
-
-
-                                {{-- QUANTITY --}}
-
-                                <div class="info-item">
-
-                                    <span class="info-label">
-                                        Quantity
-                                    </span>
-
-                                    <span class="info-value">
-
-                                        {{ $food->food_quantity }}
-
-                                    </span>
-
-                                </div>
-
-
-                            </div>
-
-
-                            {{-- =================================================
-                                 PRICE
-                            ================================================== --}}
-
-                            <div class="price-section">
-
-                                <div>
-
-                                    <span class="price-label">
-                                        Offer Price
-                                    </span>
-
-                                    <div class="price-left">
-
-                                        <span class="offer-price">
-
-                                            ₹{{ number_format($food->food_offerprice, 2) }}
-
+                                        <span class="food-info-label">
+                                            Available Quantity
                                         </span>
 
+                                        <span class="food-info-value">
+                                            {{ $food->food_quantity }}
+                                        </span>
 
-                                        @if($food->food_price > $food->food_offerprice)
+                                    </div>
 
-                                            <span class="old-price">
 
-                                                ₹{{ number_format($food->food_price, 2) }}
+                                    <div class="food-info-row">
 
-                                            </span>
+                                        <span class="food-info-label">
+                                            Location
+                                        </span>
 
-                                        @endif
+                                        <span class="food-info-value">
+
+                                            @if($food->donor && $food->donor->location)
+
+                                                {{ $food->donor->location->location_name }}
+
+                                            @else
+
+                                                Not Available
+
+                                            @endif
+
+                                        </span>
 
                                     </div>
 
                                 </div>
 
+
+                                <div class="price-section">
+
+                                    @if($food->food_price)
+
+                                        <span class="original-price">
+                                            ₹{{ number_format($food->food_price, 2) }}
+                                        </span>
+
+                                    @endif
+
+                                    <span class="offer-price">
+                                        ₹{{ number_format($food->food_offerprice, 2) }}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="expiry-box">
+
+                                    <span class="expiry-label">
+                                        Food availability expires in
+                                    </span>
+
+                                    <span
+                                        class="countdown"
+                                        data-expiry="{{ $food->food_regdate->copy()->addMinutes(90)->toIso8601String() }}"
+                                    >
+                                        Calculating...
+                                    </span>
+
+                                </div>
+
+
+                                <br>
+
+
+                                <a
+                                    href="{{ route('buyer.food.details', $food->food_id) }}"
+                                    class="view-button"
+                                >
+                                    View & Request
+                                </a>
+
                             </div>
 
+                        </div>
 
-                            {{-- =================================================
-                                 META
-                            ================================================== --}}
+                    @endforeach
 
-                            <div class="food-meta">
+                </div>
+
+            </div>
+
+        @endif
 
 
-                                <div class="meta-item">
 
-                                    <i class="fas fa-box-open me-1"></i>
+        {{-- =================================================
+             ALL AVAILABLE FOODS
+        ================================================= --}}
 
-                                    <strong>
+        <div class="section-header">
+
+            <h2 class="section-title">
+                All Foods For You
+            </h2>
+
+            <div class="section-subtitle">
+                Browse all currently available surplus food items,
+                including the foods suggested for you.
+            </div>
+
+        </div>
+
+
+
+        @php
+
+            $availableFoods =
+                $foods->where(
+                    'food_quantity',
+                    '>',
+                    0
+                );
+
+        @endphp
+
+
+
+        @if($availableFoods->count() > 0)
+
+            <div class="food-grid">
+
+                @foreach($availableFoods as $food)
+
+                    <div class="food-card">
+
+                        <div class="food-image-wrapper">
+
+                            @if($food->food_image)
+
+                                <img
+                                    src="{{ asset('food_images/' . $food->food_image) }}"
+                                    class="food-image"
+                                    alt="{{ $food->food_name }}"
+                                >
+
+                            @else
+
+                                <div style="
+                                    width:100%;
+                                    height:100%;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    color:#8a958e;
+                                    font-size:13px;
+                                ">
+                                    No Image
+                                </div>
+
+                            @endif
+
+                        </div>
+
+
+                        <div class="food-content">
+
+                            <h3 class="food-name">
+                                {{ $food->food_name }}
+                            </h3>
+
+
+                            @if($food->food_type)
+
+                                <span class="food-type">
+                                    {{ $food->food_type }}
+                                </span>
+
+                            @endif
+
+
+                            <div class="food-info">
+
+                                <div class="food-info-row">
+
+                                    <span class="food-info-label">
+                                        Available Quantity
+                                    </span>
+
+                                    <span class="food-info-value">
                                         {{ $food->food_quantity }}
-                                    </strong>
-
-                                    available
+                                    </span>
 
                                 </div>
 
 
-                                <div class="meta-item">
+                                <div class="food-info-row">
 
-                                    <i class="far fa-calendar-alt me-1"></i>
+                                    <span class="food-info-label">
+                                        Location
+                                    </span>
 
-                                    Expires
+                                    <span class="food-info-value">
 
-                                    <strong>
+                                        @if($food->donor && $food->donor->location)
 
-                                        {{ \Carbon\Carbon::parse($food->food_expiry_date)->format('d M Y') }}
+                                            {{ $food->donor->location->location_name }}
 
-                                    </strong>
+                                        @else
+
+                                            Not Available
+
+                                        @endif
+
+                                    </span>
 
                                 </div>
-
 
                             </div>
 
 
-                            {{-- =================================================
-                                 ORDER BUTTON
-                            ================================================== --}}
+                            <div class="price-section">
 
-                            <button
-                                type="button"
-                                class="order-btn"
-                                onclick="window.location.href='{{ route('buyer.food.details', $food->food_id) }}'"
+                                @if($food->food_price)
+
+                                    <span class="original-price">
+                                        ₹{{ number_format($food->food_price, 2) }}
+                                    </span>
+
+                                @endif
+
+                                <span class="offer-price">
+                                    ₹{{ number_format($food->food_offerprice, 2) }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="expiry-box">
+
+                                <span class="expiry-label">
+                                    Food availability expires in
+                                </span>
+
+                                <span
+                                    class="countdown"
+                                    data-expiry="{{ $food->food_regdate->copy()->addMinutes(90)->toIso8601String() }}"
+                                >
+                                    Calculating...
+                                </span>
+
+                            </div>
+
+
+                            <br>
+
+
+                            <a
+                                href="{{ route('buyer.food.details', $food->food_id) }}"
+                                class="view-button"
                             >
-
-                                View Food & Order
-
-                                <i class="fas fa-arrow-right"></i>
-
-                            </button>
-
+                                View & Request
+                            </a>
 
                         </div>
 
                     </div>
 
-
                 @endforeach
 
-
             </div>
-
 
         @else
 
+            <div class="empty-box">
 
-            {{-- =================================================
-                 EMPTY STATE
-            ================================================== --}}
-
-            <div class="empty-foods">
-
-                <div class="empty-icon">
-
-                    <i class="fas fa-utensils"></i>
-
-                </div>
-
-
-                <h3>
-                    No Foods Available
-                </h3>
-
-
-                <p>
-                    There are currently no surplus food items available.
-                    Please check again later.
-                </p>
+                No available food items found.
 
             </div>
-
 
         @endif
 
@@ -1317,32 +962,99 @@
 </div>
 
 
+
+{{-- =================================================
+     COUNTDOWN SCRIPT
+================================================= --}}
+
 <script>
 
-/* =========================================================
-   AUTO HIDE NOTIFICATION
-========================================================= */
+function updateCountdowns() {
 
-setTimeout(function () {
+    const countdowns =
+        document.querySelectorAll('.countdown');
 
-    const notification =
-        document.getElementById('notification');
+    let pageNeedsReload = false;
 
-    if (notification) {
 
-        notification.classList.add('message-hide');
+    countdowns.forEach(function(element) {
 
-        setTimeout(function () {
+        const expiry =
+            new Date(
+                element.dataset.expiry
+            ).getTime();
 
-            notification.remove();
+        const now =
+            new Date().getTime();
 
-        }, 500);
+        const difference =
+            expiry - now;
+
+
+        if (difference <= 0) {
+
+            element.innerText =
+                "Expired";
+
+            pageNeedsReload = true;
+
+            return;
+
+        }
+
+
+        const totalSeconds =
+            Math.floor(
+                difference / 1000
+            );
+
+
+        const hours =
+            Math.floor(
+                totalSeconds / 3600
+            );
+
+
+        const minutes =
+            Math.floor(
+                (totalSeconds % 3600) / 60
+            );
+
+
+        const seconds =
+            totalSeconds % 60;
+
+
+        element.innerText =
+            String(hours).padStart(2, '0')
+            + ":"
+            + String(minutes).padStart(2, '0')
+            + ":"
+            + String(seconds).padStart(2, '0');
+
+    });
+
+
+    if (pageNeedsReload) {
+
+        setTimeout(function() {
+
+            window.location.reload();
+
+        }, 1000);
 
     }
 
-}, 3000);
+}
+
+
+updateCountdowns();
+
+setInterval(
+    updateCountdowns,
+    1000
+);
 
 </script>
-
 
 @endsection

@@ -30,9 +30,13 @@ class tbl_purchaserequest extends Model
     }
 
     public function food()
-    {
-        return $this->belongsTo(tbl_food::class, 'food_id', 'food_id');
-    }
+{
+    return $this->belongsTo(
+        tbl_food::class,
+        'food_id',
+        'food_id'
+    )->withTrashed();
+}
 
 public function payment()
 {
@@ -41,5 +45,14 @@ public function payment()
         'request_id',
         'request_id'
     )->where('payment_status', 'Paid');
+}
+
+public function feedback()
+{
+    return $this->hasOne(
+        tbl_feedback::class,
+        'request_id',
+        'request_id'
+    );
 }
 }

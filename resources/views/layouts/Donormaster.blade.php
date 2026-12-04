@@ -615,7 +615,7 @@
 
                         <!-- HOME -->
 
-                        <a href="{{ url('/DonorHome') }}"
+                        <a href="{{ url('/Donorhome') }}"
                             class="nav-item nav-link active">
 
                             Home
@@ -625,7 +625,7 @@
 
                         <!-- ABOUT -->
 
-                        <a href="#about"
+                        <a href="{{ route('Donorhome') }}#about"
                             class="nav-item nav-link">
 
                             About
@@ -661,6 +661,14 @@
                             View My Food
 
                         </a>
+                        <!-- VIEW FEEDBACK -->
+
+                        <a href="{{ route('donor.feedback') }}"
+    class="nav-item nav-link">
+
+    Buyer Feedback
+
+</a>
 
 
                         <!-- CONTACT -->
@@ -802,8 +810,7 @@
                      CONTACT
                      ================================================= -->
 
-                <div class="col-lg-3 col-md-6">
-
+                <div class="col-lg-3 col-md-6" id="contact">
                     <h4 class="text-light mb-4">
 
                         Contact

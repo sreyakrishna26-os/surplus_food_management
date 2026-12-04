@@ -19,6 +19,33 @@
         margin: 0 auto;
     }
 
+.nutrition-button-section {
+    margin: 25px 0;
+}
+
+.nutrition-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    background: #f0f8eb;
+    border: 1px solid #cfe5c2;
+    border-radius: 10px;
+    color: #318500;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.nutrition-view-btn:hover {
+    background: #39a900;
+    color: white;
+    text-decoration: none;
+}
+
 
     /* =========================================================
        BACK BUTTON
@@ -51,106 +78,102 @@
     ========================================================= */
 
     .food-details-card {
-        background: #ffffff;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e7eee3;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
 
-        border-radius: 18px;
-
-        overflow: hidden;
-
-        border: 1px solid #e7eee3;
-
-        box-shadow: 0 7px 25px rgba(0,0,0,0.07);
-
-        display: grid;
-
-        grid-template-columns: 1fr 1fr;
-    }
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: stretch;
+}
 
 
     /* =========================================================
        IMAGE
     ========================================================= */
 
-    .food-image-section {
-        position: relative;
+   /* =========================================================
+   FOOD IMAGE - REDUCED SIZE
+========================================================= */
 
-        background: #eef5e9;
+/* =========================================================
+   FOOD IMAGE SECTION
+========================================================= */
 
-        min-height: 570px;
+.food-image-section {
+    position: relative;
+    background: #f3f7ef;
 
-        overflow: hidden;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    .food-details-image {
-        width: 100%;
-        height: 100%;
-        min-height: 570px;
+    padding: 35px;
+    min-height: 550px;
 
-        object-fit: cover;
+    overflow: hidden;
+}
 
-        display: block;
-    }
+.food-details-image {
+    width: 100%;
+    max-width: 480px;
+    height: 450px;
 
-    .image-placeholder {
-        min-height: 570px;
+    object-fit: contain;
 
-        background: #eef5e9;
+    display: block;
+    border-radius: 12px;
+}
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+.image-placeholder {
+    width: 100%;
+    min-height: 450px;
 
-        color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        font-size: 14px;
-    }
+    color: #999;
+    font-size: 14px;
+}
 
+/* IMAGE BADGE */
 
-    /* =========================================================
-       IMAGE BADGE
-    ========================================================= */
+.food-image-badge {
+    position: absolute;
+    top: 22px;
+    left: 22px;
 
-    .food-image-badge {
-        position: absolute;
+    background: #ffffff;
+    color: #318500;
 
-        top: 20px;
-        left: 20px;
+    padding: 9px 16px;
+    border-radius: 20px;
 
-        background: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
 
-        color: #39a900;
-
-        padding: 8px 13px;
-
-        border-radius: 20px;
-
-        font-size: 12px;
-
-        font-weight: 700;
-
-        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-
-
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
     /* =========================================================
        CONTENT
     ========================================================= */
 
-    .food-details-content {
-        padding: 40px;
-    }
+   .food-details-content {
+    padding: 45px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
-
-    .food-details-content h1 {
-        margin: 0 0 7px;
-
-        font-size: 32px;
-
-        color: #222;
-
-        font-weight: 700;
-    }
-
+.food-details-content h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    color: #222;
+    font-weight: 700;
+}
 
     .food-type {
         color: #777;
@@ -231,6 +254,8 @@
 
         text-align: right;
     }
+
+
 
 
     /* =========================================================
@@ -369,65 +394,252 @@
     }
 
 
+
+
     /* =========================================================
        RESPONSIVE
     ========================================================= */
 
-    @media (max-width: 850px) {
+   /* =========================================================
+   TABLET VIEW
+========================================================= */
 
-        .food-details-card {
-            grid-template-columns: 1fr;
-        }
+@media (max-width: 850px) {
 
-        .food-image-section {
-            min-height: 400px;
-        }
-
-        .food-details-image {
-            min-height: 400px;
-            height: 400px;
-        }
-
-        .image-placeholder {
-            min-height: 400px;
-        }
-
+    .food-details-card {
+        grid-template-columns: 1fr;
     }
 
-
-    @media (max-width: 600px) {
-
-        .food-details-page {
-            padding: 25px 12px 50px;
-        }
-
-        .food-details-content {
-            padding: 25px 20px;
-        }
-
-        .food-details-content h1 {
-            font-size: 26px;
-        }
-
-        .food-image-section {
-            min-height: 300px;
-        }
-
-        .food-details-image {
-            min-height: 300px;
-            height: 300px;
-        }
-
-        .image-placeholder {
-            min-height: 300px;
-        }
-
-        .info-row {
-            font-size: 12px;
-        }
-
+    .food-image-section {
+        min-height: 350px;
+        padding: 25px;
     }
 
+    .food-details-image {
+        height: 300px;
+    }
+
+    .image-placeholder {
+        min-height: 300px;
+    }
+
+    .food-details-content {
+        padding: 35px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE VIEW
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .food-details-page {
+        padding: 25px 12px 50px;
+    }
+
+    .food-image-section {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .food-details-image {
+        height: 240px;
+    }
+
+    .image-placeholder {
+        min-height: 240px;
+    }
+
+    .food-details-content {
+        padding: 25px 20px;
+    }
+
+    .food-details-content h1 {
+        font-size: 26px;
+    }
+
+    .info-row {
+        font-size: 12px;
+    }
+
+    .nutrition-view-btn {
+        padding: 13px 10px;
+        font-size: 13px;
+    }
+}
+/* =========================================================
+   PROFESSIONAL FOOD DETAILS LAYOUT
+========================================================= */
+
+.food-details-container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.food-details-card {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: stretch;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 5px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* FOOD IMAGE */
+
+.food-image-section {
+    min-height: 480px;
+    height: auto;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f8f2;
+    position: relative;
+}
+
+.food-image-section img.food-details-image {
+    width: 100% !important;
+    max-width: 350px !important;
+    height: 350px !important;
+    min-height: 0 !important;
+    object-fit: cover;
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.food-image-section .image-placeholder {
+    min-height: 300px;
+    height: 300px;
+}
+
+/* FOOD INFORMATION */
+
+.food-details-content {
+    padding: 35px 38px;
+    justify-content: flex-start;
+}
+
+.food-details-content h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.food-type {
+    margin-bottom: 18px;
+}
+
+.price-box {
+    margin-bottom: 20px;
+}
+
+.offer-price {
+    font-size: 27px;
+}
+
+.food-info {
+    padding: 18px 0;
+    margin-bottom: 18px;
+}
+
+.info-row {
+    margin-bottom: 13px;
+}
+
+/* QUANTITY */
+
+.quantity-section {
+    margin-top: 12px;
+}
+
+.quantity-title {
+    margin-bottom: 10px;
+}
+
+.quantity-display {
+    margin-top: 8px;
+}
+
+/* TOTAL */
+
+.total-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+}
+
+.total-price {
+    font-size: 22px;
+}
+
+/* NUTRITION BUTTON */
+
+.nutrition-button-section {
+    margin: 16px 0 0;
+}
+
+.nutrition-view-btn {
+    padding: 13px;
+    border-radius: 8px;
+}
+
+/* REQUEST BUTTON */
+
+.request-btn {
+    height: 48px;
+    margin-top: 14px;
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 850px) {
+
+    .food-details-card {
+        grid-template-columns: 1fr;
+    }
+
+    .food-image-section {
+        min-height: 320px;
+        padding: 25px;
+    }
+
+    .food-image-section img.food-details-image {
+        max-width: 300px !important;
+        height: 280px !important;
+    }
+
+    .food-details-content {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .food-details-page {
+        padding: 20px 12px 40px;
+    }
+
+    .food-image-section {
+        min-height: 270px;
+        padding: 20px;
+    }
+
+    .food-image-section img.food-details-image {
+        max-width: 240px !important;
+        height: 230px !important;
+    }
+
+    .food-details-content {
+        padding: 22px 18px;
+    }
+
+    .food-details-content h1 {
+        font-size: 25px;
+    }
+}
 </style>
 
 
@@ -631,6 +843,8 @@
 
                 </div>
 
+                
+
 
                 {{-- =================================================
                      QUANTITY
@@ -692,6 +906,21 @@
                     </span>
 
                 </div>
+
+{{-- VIEW NUTRITION BUTTON --}}
+
+<div class="nutrition-button-section">
+
+    <a href="{{ route('buyer.food.nutrition', $food->food_id) }}"
+       class="nutrition-view-btn">
+
+        <span>🌿</span>
+        View Nutrition Information
+        <span>→</span>
+
+    </a>
+
+</div>
 
 
                 {{-- =================================================

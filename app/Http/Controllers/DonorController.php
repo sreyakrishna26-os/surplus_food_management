@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 use App\Models\tbl_login;
 use App\Models\tbl_donor;
@@ -16,6 +17,8 @@ use App\Models\tbl_food;
 use App\Models\tbl_foodquantity;
 use App\Models\tbl_purchaserequest;
 use App\Models\tbl_payment;
+use App\Models\tbl_buyer;
+use App\Mail\NewFoodAvailableMail;
 
 
 class DonorController extends Controller
@@ -43,7 +46,7 @@ class DonorController extends Controller
         $locations = tbl_location::all();
 
         return view(
-            'Donor.Donorregister',
+            'guest.Donorregister',
             compact('locations')
         );
     }
@@ -144,6 +147,7 @@ class DonorController extends Controller
                 $idProofPath &&
                 Storage::disk('public')->exists($idProofPath)
             ) {
+
                 Storage::disk('public')->delete($idProofPath);
             }
 
@@ -638,6 +642,19 @@ class DonorController extends Controller
     }
 
 
+
+ public function doneracceptreject($donor_id)
+    {
+        $donor = tbl_donor::findOrFail($donor_id);
+
+        return view(
+            'admin.donaracceptreject',
+            compact('donor')
+        );
+    }
+
+
+
     /*
     |--------------------------------------------------------------------------
     | View Donor - Admin
@@ -661,15 +678,10 @@ class DonorController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function foodregister()
-    {
-        $subcategories = DB::table('subcategories')->get();
-
-        return view(
-            'Donor.foodregister',
-            compact('subcategories')
-        );
-    }
+   public function foodregister()
+{
+    return view('Donor.foodregister');
+}
 
 
     /*
@@ -685,40 +697,204 @@ class DonorController extends Controller
     */
 
     public function food_insert(Request $request)
+{
+    $request->validate([
+        'food_name' =>
+            'required|string|max:255',
+
+        'food_type' =>
+            'required|string|max:50',
+
+        'food_quantity' =>
+            'required|integer|min:1',
+
+        'food_price' =>
+            'required|numeric|min:0',
+
+        'food_offerprice' =>
+            'required|numeric|min:0',
+
+        'food_image' =>
+            'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+
+        'food_expiry_date' =>
+            'required|date|after_or_equal:today',
+        
+        'food_safety_agreement' => 'required|accepted',
+    ]);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Get Logged-in Donor
+    |--------------------------------------------------------------------------
+    */
+
+    $login_id = Auth::id();
+
+    $donor = tbl_donor::where(
+        'login_id',
+        $login_id
+    )->first();
+
+    if (!$donor) {
+
+        return back()
+            ->with(
+                'error',
+                'Donor account not found.'
+            )
+            ->withInput();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Upload Food Image
+    |--------------------------------------------------------------------------
+    */
+
+    $imageName = null;
+
+    if ($request->hasFile('food_image')) {
+
+        $image = $request->file('food_image');
+
+        $imageName =
+            time() . '_' .
+            $image->getClientOriginalName();
+
+        $image->move(
+            public_path('food_images'),
+            $imageName
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Insert Food
+    |--------------------------------------------------------------------------
+    */
+
+    $food = tbl_food::create([
+
+        'food_name' =>
+            $request->food_name,
+
+        'food_type' =>
+            $request->food_type,
+
+        'food_quantity' =>
+            $request->food_quantity,
+
+        'food_price' =>
+            $request->food_price,
+
+        'food_offerprice' =>
+            $request->food_offerprice,
+
+        'food_image' =>
+            $imageName,
+
+        'food_expiry_date' =>
+            $request->food_expiry_date,
+
+        'food_regdate' =>
+            now(),
+
+        'donor_id' =>
+            $donor->donor_id,
+
+        // FOOD DOES NOT NEED ADMIN APPROVAL
+        'status' =>
+            'Active',
+    ]);
+
+    
+/*
+|--------------------------------------------------------------------------
+| Save Food Safety Declaration
+|--------------------------------------------------------------------------
+*/
+
+\DB::table('tbl_food_safety_declarations')->insert([
+    'food_id' => $food->food_id,
+    'donor_id' => $donor->donor_id,
+    'policy_version' => '1.0',
+    'accepted_at' => now(),
+    'created_at' => now(),
+    'updated_at' => now(),
+]);
+
+/*
+|--------------------------------------------------------------------------
+| AI Nutrition Matching
+|--------------------------------------------------------------------------
+*/
+
+try {
+
+    app(\App\Services\AI\NutritionMatchingService::class)
+        ->matchFood($food);
+
+} catch (\Throwable $e) {
+
+    \Log::error(
+        'Nutrition matching failed for Food ID: '
+        . $food->food_id
+        . ' - '
+        . $e->getMessage()
+    );
+
+}
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Send Email Notification to Active Buyers
+    |--------------------------------------------------------------------------
+    */
+
+   $buyers = tbl_buyer::where(
+    'buyer_status',
+    'Active'
+)->get();
+
+    foreach ($buyers as $buyer) {
+
+        if (!empty($buyer->buyer_email)) {
+
+            Mail::to($buyer->buyer_email)
+                ->send(
+                    new NewFoodAvailableMail($food)
+                );
+        }
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Success Message
+    |--------------------------------------------------------------------------
+    */
+
+    return redirect()
+        ->route('foodregister')
+        ->with(
+            'success',
+            'Food registered successfully and email notification sent to active buyers.'
+        );
+}
+    /*
+    |--------------------------------------------------------------------------
+    | Food View
+    |--------------------------------------------------------------------------
+    */
+
+    public function food_view(Request $request)
     {
-        $request->validate([
-            'food_name' =>
-                'required|string|max:255',
-
-            'food_type' =>
-                'required|string|max:50',
-
-            'food_quantity' =>
-                'required|integer|min:1',
-
-            'food_price' =>
-                'required|numeric|min:0',
-
-            'food_offerprice' =>
-                'required|numeric|min:0',
-
-            'food_image' =>
-                'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-
-            'food_expiry_date' =>
-                'required|date|after_or_equal:today',
-
-            'sid' =>
-                'required|integer',
-        ]);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Get Logged-in Donor
-        |--------------------------------------------------------------------------
-        */
-
         $login_id = Auth::id();
 
         $donor = tbl_donor::where(
@@ -728,128 +904,89 @@ class DonorController extends Controller
 
         if (!$donor) {
 
-            return back()
+            return redirect()
+                ->route('Donorhome')
                 ->with(
                     'error',
                     'Donor account not found.'
+                );
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 1
+        | Automatically soft-delete foods whose 90-minute selling time
+        | has expired.
+        |--------------------------------------------------------------------------
+        */
+
+        $expiryTime = now()->subMinutes(90);
+
+        tbl_food::where(
+            'donor_id',
+            $donor->donor_id
+        )
+        ->whereNull('deleted_at')
+        ->where(
+            'food_regdate',
+            '<=',
+            $expiryTime
+        )
+        ->delete();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 2
+        | If expired history is requested, show ONLY expired foods.
+        |--------------------------------------------------------------------------
+        */
+
+        if ($request->get('history') == 'expired') {
+
+            $foods = tbl_food::onlyTrashed()
+                ->where(
+                    'donor_id',
+                    $donor->donor_id
                 )
-                ->withInput();
-        }
+                ->orderBy(
+                    'food_regdate',
+                    'desc'
+                )
+                ->get();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Upload Food Image
-        |--------------------------------------------------------------------------
-        */
-
-        $imageName = null;
-
-        if ($request->hasFile('food_image')) {
-
-            $image = $request->file('food_image');
-
-            $imageName =
-                time() . '_' .
-                $image->getClientOriginalName();
-
-            $image->move(
-                public_path('food_images'),
-                $imageName
+            return view(
+                'Donor.foodview',
+                compact('foods')
             );
         }
 
 
         /*
         |--------------------------------------------------------------------------
-        | Insert Food
+        | STEP 3
+        | Normal page:
+        | Show ONLY foods that are still inside their 90-minute period.
         |--------------------------------------------------------------------------
         */
 
-        tbl_food::create([
+        $foods = tbl_food::where(
+            'donor_id',
+            $donor->donor_id
+        )
+        ->whereNull('deleted_at')
+        ->where(
+            'food_regdate',
+            '>',
+            $expiryTime
+        )
+        ->orderBy(
+            'food_regdate',
+            'desc'
+        )
+        ->get();
 
-            'food_name' =>
-                $request->food_name,
-
-            'food_type' =>
-                $request->food_type,
-
-            'food_quantity' =>
-                $request->food_quantity,
-
-            'food_price' =>
-                $request->food_price,
-
-            'food_offerprice' =>
-                $request->food_offerprice,
-
-            'food_image' =>
-                $imageName,
-
-            'food_expiry_date' =>
-                $request->food_expiry_date,
-
-            'food_regdate' =>
-                 now(),
-
-            'donor_id' =>
-                $donor->donor_id,
-
-            'sid' =>
-                $request->sid,
-
-            // FOOD DOES NOT NEED ADMIN APPROVAL
-            'status' =>
-                'Active',
-        ]);
-
-
-        return redirect()
-            ->route('foodregister')
-            ->with(
-                'success',
-                'Food registered successfully and is now available to buyers.'
-            );
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Food View
-    |--------------------------------------------------------------------------
-    */
-
-public function food_view(Request $request)
-{
-    $login_id = Auth::id();
-
-    $donor = tbl_donor::where(
-        'login_id',
-        $login_id
-    )->first();
-
-    if (!$donor) {
-        return redirect()
-            ->route('Donorhome')
-            ->with(
-                'error',
-                'Donor account not found.'
-            );
-    }
-
-    // If expired history is requested
-    if ($request->get('history') == 'expired') {
-
-        $foods = tbl_food::onlyTrashed()
-            ->where(
-                'donor_id',
-                $donor->donor_id
-            )
-            ->orderBy(
-                'food_regdate',
-                'desc'
-            )
-            ->get();
 
         return view(
             'Donor.foodview',
@@ -857,22 +994,6 @@ public function food_view(Request $request)
         );
     }
 
-    // Default: show only foods that are still sellable
-    $foods = tbl_food::where(
-        'donor_id',
-        $donor->donor_id
-    )
-    ->orderBy(
-        'food_regdate',
-        'desc'
-    )
-    ->get();
-
-    return view(
-        'Donor.foodview',
-        compact('foods')
-    );
-}
 
     /*
     |--------------------------------------------------------------------------
@@ -1173,41 +1294,39 @@ public function food_view(Request $request)
     |--------------------------------------------------------------------------
     */
 
-    public function foodRequests()
-    {
-        $login_id = Auth::id();
+    
+public function foodRequests()
+{
+    $login_id = Auth::id();
 
-        $donor = tbl_donor::where(
-            'login_id',
-            $login_id
-        )->firstOrFail();
+    $donor = tbl_donor::where(
+        'login_id',
+        $login_id
+    )->firstOrFail();
 
+    $requests = tbl_purchaserequest::with([
+        'buyer.location',
+        'food'
+    ])
+    ->whereHas('food', function ($query) use ($donor) {
+        $query->where('donor_id', $donor->donor_id);
+    })
+    ->orderBy('request_date', 'desc')
+    ->get();
 
-        $requests = tbl_purchaserequest::with([
-            'buyer.location',
-            'food'
-        ])
-        ->whereHas('food', function ($query) use ($donor) {
+    // Load payment records for these requests
+    $payments = tbl_payment::whereIn(
+        'request_id',
+        $requests->pluck('request_id')
+    )
+    ->get()
+    ->keyBy('request_id');
 
-            $query->where(
-                'donor_id',
-                $donor->donor_id
-            );
-
-        })
-        ->orderBy(
-            'request_date',
-            'desc'
-        )
-        ->get();
-
-
-        return view(
-            'Donor.foodrequests',
-            compact('requests')
-        );
-    }
-
+    return view(
+        'Donor.foodrequests',
+        compact('requests', 'payments')
+    );
+}
 
     /*
     |--------------------------------------------------------------------------

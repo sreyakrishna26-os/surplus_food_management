@@ -2,7 +2,6 @@
 
 namespace App\Models;
 use App\Models\tbl_donor;
-use App\Models\subcategory;
 use App\Models\tbl_foodquantity;
 
 use Illuminate\Database\Eloquent\Model;
@@ -26,7 +25,6 @@ class tbl_food extends Model
         'food_expiry_date',
         'food_regdate',
         'donor_id',
-        'sid',
         'status',
     ];
 
@@ -51,20 +49,7 @@ class tbl_food extends Model
         );
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Category Relationship
-    |--------------------------------------------------------------------------
-    */
-
-     public function subcategory()
-    {
-        return $this->belongsTo(
-            subcategory::class,
-            'sid',
-            'sid'
-        );
-    }
+   
     
 
     public function quantity()
@@ -75,4 +60,13 @@ class tbl_food extends Model
             'food_id'
         );
     }
+
+    public function nutritionMapping()
+{
+    return $this->hasOne(
+        tbl_foodnutrition::class,
+        'food_id',
+        'food_id'
+    );
+}
 }

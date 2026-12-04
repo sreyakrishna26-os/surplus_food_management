@@ -588,6 +588,8 @@
         }
 
 
+
+
         .btn-cancel {
 
             background: #f1f3f4;
@@ -604,6 +606,20 @@
             color: #333;
 
         }
+
+        /* BACK TO HOME BUTTON */
+
+.btn-back {
+    background: #ffffff;
+    color: #39a900;
+    border: 1px solid #39a900;
+}
+
+.btn-back:hover {
+    background: #39a900;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
 
 
         .btn-reset {
@@ -1344,7 +1360,7 @@
 
                             <div class="input-wrapper">
 
-                                <i class="fas fa-map-marker-alt input-icon"></i>
+                               <!-- <i class="fas fa-map-marker-alt input-icon"></i> -->
 
 
                                 <select
@@ -1498,53 +1514,57 @@
                 </div>
 
 
-                <!-- =================================================
-                     BUTTONS
-                     ================================================= -->
+               <!-- =====================================================
+     BUTTONS
+     ===================================================== -->
 
-                <div class="button-area">
+<div class="button-area">
 
+    <!-- BACK TO HOME -->
+    <a href="{{ url('/') }}"
+       class="btn btn-back">
 
-                    <!-- CANCEL -->
+        <i class="fas fa-home"></i>
+        Back to Home
 
-                    <a
-                        href="{{ route('donorregister') }}"
-                        class="btn btn-cancel">
-
-                        <i class="fas fa-times"></i>
-
-                        Cancel
-
-                    </a>
+    </a>
 
 
-                    <!-- RESET -->
+    <!-- CANCEL -->
+    <a href="{{ route('donorregister') }}"
+       class="btn btn-cancel">
 
-                    <button
-                        type="reset"
-                        class="btn btn-reset">
+        <i class="fas fa-times"></i>
+        Cancel
 
-                        <i class="fas fa-redo"></i>
-
-                        Reset
-
-                    </button>
+    </a>
 
 
-                    <!-- SUBMIT -->
+    <!-- RESET -->
+    <button
+        type="reset"
+        class="btn btn-reset">
 
-                    <button
-                        type="submit"
-                        class="btn btn-submit">
+        <i class="fas fa-redo"></i>
+        Reset
 
-                        <i class="fas fa-user-plus"></i>
-
-                        Submit Registration
-
-                    </button>
+    </button>
 
 
-                    <!-- VIEW DONORS -->
+    <!-- SUBMIT -->
+    <button
+        type="submit"
+        class="btn btn-submit">
+
+        <i class="fas fa-user-plus"></i>
+        Submit Registration
+
+    </button>
+
+</div>
+
+
+                    <!-- VIEW DONORS 
 
                     <a
                         href="{{ route('donor_view') }}"
@@ -1554,7 +1574,7 @@
 
                         View Donors
 
-                    </a>
+                    </a>-->
 
 
                 </div>

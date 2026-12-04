@@ -168,7 +168,7 @@
 
 <div class="container-fluid category-page">
 
-```
+
 <!-- ================= PAGE HEADER ================= -->
 
 <div class="page-header">
@@ -196,13 +196,13 @@
 
             </a>
 
-            <a href="{{ route('subcatregister') }}"
+            <!-- <a href="{{ route('subcatregister') }}"
                class="btn btn-add-subcategory">
 
                 <i class="fas fa-plus me-1"></i>
                 Add Subcategory
 
-            </a>
+            </a> -->
 
         </div>
 
@@ -338,9 +338,25 @@
 
     </div>
 
+
+    
 </div>
-```
+
+<!-- ================= BACK TO ADMIN HOME BUTTON ================= -->
+
+<div class="text-end mt-4 mb-3">
+
+    <a href="{{ route('Adminhome') }}"
+       class="btn btn-success"
+       style="padding: 11px 25px;
+              border-radius: 8px;
+              font-weight: 500;">
+
+        <i class="fas fa-arrow-left me-2"></i>
+        Back to Admin Home
+
+    </a>
 
 </div>
-
+</div>
 @endsection

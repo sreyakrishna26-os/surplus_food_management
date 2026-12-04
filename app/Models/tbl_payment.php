@@ -14,6 +14,9 @@ class tbl_payment extends Model
         'total_amount',
         'payment_date',
         'payment_status',
+        'commission_rate',
+        'admin_commission',
+        'donor_amount',
     ];
 
      public function purchaseRequest()

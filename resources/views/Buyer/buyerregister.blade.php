@@ -12,7 +12,19 @@
 
 
     <style>
+        /* BACK TO HOME BUTTON */
 
+.btn-back {
+    background: #ffffff;
+    color: #39a900;
+    border: 1px solid #39a900;
+}
+
+.btn-back:hover {
+    background: #39a900;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
         /* =====================================================
            RESET
            ===================================================== */
@@ -728,6 +740,7 @@
 <div class="registration-container">
 
 
+
     <!-- =====================================================
          PAGE TITLE
          ===================================================== -->
@@ -1016,49 +1029,30 @@
                             @enderror
 
                         </div>
+<!-- phone -->
+<div class="form-group">
+    <label for="buyer_phone">Phone Number</label>
 
+    <input
+        type="text"
+        id="buyer_phone"
+        name="buyer_phone"
+        class="form-control"
+        value="{{ old('buyer_phone') }}"
+        placeholder="Enter 10-digit phone number"
+        inputmode="numeric"
+        pattern="[0-9]{10}"
+        minlength="10"
+        maxlength="10"
+        title="Please enter exactly 10 digits."
+        required
+    >
 
-                        <!-- PHONE -->
+    @error('buyer_phone')
+        <small class="text-danger">{{ $message }}</small>
+    @enderror
+</div>
 
-                        <div class="form-group">
-
-                            <label
-                                for="buyer_phone"
-                                class="form-label">
-
-                                Phone Number
-                                <span class="required">*</span>
-
-                            </label>
-
-
-                            <div class="input-wrapper">
-
-                                <span class="input-icon">
-                                    ☎
-                                </span>
-
-                                <input
-                                    type="text"
-                                    id="buyer_phone"
-                                    name="buyer_phone"
-                                    class="form-control"
-                                    value="{{ old('buyer_phone') }}"
-                                    placeholder="Enter phone number"
-                                    required>
-
-                            </div>
-
-
-                            @error('buyer_phone')
-
-                                <span class="error-message">
-                                    {{ $message }}
-                                </span>
-
-                            @enderror
-
-                        </div>
 
 
                         <!-- ADDRESS -->
@@ -1299,27 +1293,31 @@
                      BUTTONS
                      ================================================= -->
 
-                <div class="button-area">
+                     <div class="button-area">
 
+   <div class="button-area">
 
-                    <button
-                        type="reset"
-                        class="btn btn-reset">
+    <!-- BACK TO HOME BUTTON -->
+    <a href="{{ url('/') }}" class="btn btn-back">
+        ← Back to Home
+    </a>
 
-                        ↻
+    <!-- RESET BUTTON -->
+    <button
+        type="reset"
+        class="btn btn-reset">
 
-                        Reset
+        ↻ Reset
 
-                    </button>
+    </button>
 
+    <!-- REGISTER BUTTON -->
+    <button
+        type="submit"
+        class="btn btn-register">
 
-                    <button
-                        type="submit"
-                        class="btn btn-register">
+        ✓ Register
 
-                        ✓
-
-                        Register
 
                     </button>
 

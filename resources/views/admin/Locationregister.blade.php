@@ -516,7 +516,7 @@
                     <!-- CANCEL -->
 
                     <a
-                        href="{{ route('location_view') }}"
+                        href="{{ route('locationregister') }}"
                         class="btn-cancel"
                     >
 
@@ -546,6 +546,23 @@
             </form>
 
         </div>
+
+       </div>
+
+    <!-- ================= BACK TO ADMIN HOME ================= -->
+
+    <div class="text-end mt-4 mb-3">
+
+        <a href="{{ route('Adminhome') }}"
+           class="btn btn-success"
+           style="padding: 11px 25px;
+                  border-radius: 10px;
+                  font-weight: 600;">
+
+            <i class="fas fa-arrow-left me-2"></i>
+            Back to Admin Home
+
+        </a>
 
     </div>
 

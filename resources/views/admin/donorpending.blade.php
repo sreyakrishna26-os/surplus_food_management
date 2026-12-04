@@ -498,7 +498,7 @@
                                     <td class="text-center">
 
                                         <a
-                                            href="{{ route('admin_donor_view', $donor->donor_id) }}"
+                                            href="{{ route('doneracceptreject', $donor->donor_id) }}"
                                             class="btn view-btn">
 
                                             <i class="ti ti-eye me-1"></i>
